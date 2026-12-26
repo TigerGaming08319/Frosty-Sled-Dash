@@ -955,6 +955,7 @@ export class FrostySled3D {
       this.gameReadySignaled = true;
       ytPlayables.notifyGameReady();
     }
+    this.audio.preloadAll();
   }
 
   private setupLightingAndSky(): void {
@@ -1274,34 +1275,34 @@ export class FrostySled3D {
       return tex;
     };
 
-    this.snowTex = loadTiled('assets/textures/snow_terrain.png', true, SNOW_REPEAT_X, SNOW_REPEAT_Y);
-    this.snowNorm = loadTiled('assets/textures/snow_terrain_normal.png', false, SNOW_REPEAT_X, SNOW_REPEAT_Y);
-    this.snowRough = loadTiled('assets/textures/snow_terrain_roughness.png', false, SNOW_REPEAT_X, SNOW_REPEAT_Y);
+    this.snowTex = loadTiled('assets/textures/snow_terrain.webp', true, SNOW_REPEAT_X, SNOW_REPEAT_Y);
+    this.snowNorm = loadTiled('assets/textures/snow_terrain_normal.webp', false, SNOW_REPEAT_X, SNOW_REPEAT_Y);
+    this.snowRough = loadTiled('assets/textures/snow_terrain_roughness.webp', false, SNOW_REPEAT_X, SNOW_REPEAT_Y);
 
-    this.iceTex = loadTiled('assets/textures/ice_surface.png', true, 2, 3);
-    this.iceNorm = loadTiled('assets/textures/ice_surface_normal.png', false, 2, 3);
-    this.iceRough = loadTiled('assets/textures/ice_surface_roughness.png', false, 2, 3);
+    this.iceTex = loadTiled('assets/textures/ice_surface.webp', true, 2, 3);
+    this.iceNorm = loadTiled('assets/textures/ice_surface_normal.webp', false, 2, 3);
+    this.iceRough = loadTiled('assets/textures/ice_surface_roughness.webp', false, 2, 3);
 
-    this.snowballTex = loadTiled('assets/textures/snowball_albedo.png', true, 2, 2);
-    this.snowballNorm = loadTiled('assets/textures/snowball_normal.png', false, 2, 2);
-    this.snowballRough = loadTiled('assets/textures/snowball_roughness.png', false, 2, 2);
+    this.snowballTex = loadTiled('assets/textures/snowball_albedo.webp', true, 2, 2);
+    this.snowballNorm = loadTiled('assets/textures/snowball_normal.webp', false, 2, 2);
+    this.snowballRough = loadTiled('assets/textures/snowball_roughness.webp', false, 2, 2);
 
-    this.alpineRockTex = loadTiled('assets/textures/alpine_rock.png', true, 18, 9);
-    this.alpineRockNorm = loadTiled('assets/textures/alpine_rock_normal.png', false, 18, 9);
-    this.alpineRockRough = loadTiled('assets/textures/alpine_rock_roughness.png', false, 18, 9);
+    this.alpineRockTex = loadTiled('assets/textures/alpine_rock.webp', true, 18, 9);
+    this.alpineRockNorm = loadTiled('assets/textures/alpine_rock_normal.webp', false, 18, 9);
+    this.alpineRockRough = loadTiled('assets/textures/alpine_rock_roughness.webp', false, 18, 9);
 
-    this.sledWoodTex = loadTiled('assets/textures/sled_wood.png', true, 1.5, 2.5);
-    this.sledWoodNorm = loadTiled('assets/textures/sled_wood_normal.png', false, 1.5, 2.5);
-    this.sledWoodRough = loadTiled('assets/textures/sled_wood_roughness.png', false, 1.5, 2.5);
+    this.sledWoodTex = loadTiled('assets/textures/sled_wood.webp', true, 1.5, 2.5);
+    this.sledWoodNorm = loadTiled('assets/textures/sled_wood_normal.webp', false, 1.5, 2.5);
+    this.sledWoodRough = loadTiled('assets/textures/sled_wood_roughness.webp', false, 1.5, 2.5);
 
-    this.brushedMetalNorm = loadTiled('assets/textures/brushed_metal_normal.png', false, 2, 4);
-    this.brushedMetalRough = loadTiled('assets/textures/brushed_metal_roughness.png', false, 2, 4);
+    this.brushedMetalNorm = loadTiled('assets/textures/brushed_metal_normal.webp', false, 2, 4);
+    this.brushedMetalRough = loadTiled('assets/textures/brushed_metal_roughness.webp', false, 2, 4);
 
-    this.pineBarkNorm = loadTiled('assets/textures/pine_bark_normal.png', false, 2, 4);
-    this.pineBarkRough = loadTiled('assets/textures/pine_bark_roughness.png', false, 2, 4);
+    this.pineBarkNorm = loadTiled('assets/textures/pine_bark_normal.webp', false, 2, 4);
+    this.pineBarkRough = loadTiled('assets/textures/pine_bark_roughness.webp', false, 2, 4);
 
-    this.pineNeedlesNorm = loadTiled('assets/textures/pine_needles_normal.png', false, 3, 3);
-    this.pineNeedlesRough = loadTiled('assets/textures/pine_needles_roughness.png', false, 3, 3);
+    this.pineNeedlesNorm = loadTiled('assets/textures/pine_needles_normal.webp', false, 3, 3);
+    this.pineNeedlesRough = loadTiled('assets/textures/pine_needles_roughness.webp', false, 3, 3);
 
     // Sculpted bumpy snowball geometry (organic compacted sphere)
     const sbGeo = new THREE.IcosahedronGeometry(1.0, 4);
@@ -4196,6 +4197,9 @@ export class FrostySled3D {
       this.audio.updateDjMusic(true, this.comboMultiplier, this.timeScale, this.trickAttackMode);
     }
     this.ui.sync(this.getStateSnapshot(), this.records);
+    void ytPlayables.getLanguage().then(() => {
+      this.ui.sync(this.getStateSnapshot(), this.records);
+    });
   }
 
   private async requestInterstitialSafely(): Promise<void> {

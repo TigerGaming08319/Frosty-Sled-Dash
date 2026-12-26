@@ -168,7 +168,7 @@ Frosty_Sled_Dash/
 │   ├── fonts/               # Offline LilitaOne & VarelaRound (.ttf)
 │   ├── models/              # GLB sled, pine, deer, fox, chopper, ski jump & pickups
 │   ├── sprites/             # Sprite sheets & UI pickup textures
-│   └── textures/            # Snow, ice, rock, bark & wood PBR albedo/normal/roughness maps
+│   └── textures/            # Snow, ice, rock, bark & wood PBR albedo/normal/roughness maps (.webp)
 ├── src/
 │   ├── main.ts              # Boot entrypoint, font loading & window.game test handle
 │   ├── game3d.ts            # Core 3D engine, 6 modes, physics, camera, lifecycle & ads

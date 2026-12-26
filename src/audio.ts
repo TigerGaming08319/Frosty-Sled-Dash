@@ -36,6 +36,7 @@ export class WinterAudio {
   private avalancheRoarLoop: Howl | null = null;
   private sfx: Partial<Record<SfxKey, Howl>> = {};
   private unlocked = false;
+  private audioPreloaded = false;
   private muted = false;
   private systemAudioEnabled = true;
   private systemPaused = false;
@@ -125,107 +126,124 @@ export class WinterAudio {
       src: ['assets/audio/winter_bgm.mp3'],
       loop: true,
       volume: this.musicEnabled ? 0.30 : 0.0,
-      preload: true,
+      preload: false,
     });
 
     this.snowLoop = new Howl({
       src: ['assets/audio/sfx_snow_loop.wav'],
       loop: true,
       volume: 0.0,
-      preload: true,
+      preload: false,
     });
 
     this.blizzardLoop = new Howl({
       src: ['assets/audio/sfx_blizzard_wind.wav'],
       loop: true,
       volume: 0.0,
-      preload: true,
+      preload: false,
     });
 
     this.avalancheRoarLoop = new Howl({
       src: ['assets/audio/sfx_avalanche_roar.wav'],
       loop: true,
       volume: 0.0,
-      preload: true,
+      preload: false,
     });
 
-    this.sfx.gift = new Howl({ src: ['assets/audio/sfx_gift.wav'], volume: 0.62, preload: true });
+    this.sfx.gift = new Howl({ src: ['assets/audio/sfx_gift.wav'], volume: 0.62, preload: false });
     this.sfx.gift_gold = new Howl({
       src: ['assets/audio/sfx_gift_gold.wav'],
       volume: 0.88,
-      preload: true,
+      preload: false,
     });
     this.sfx.nearmiss = new Howl({
       src: ['assets/audio/sfx_nearmiss.wav'],
       volume: 0.86,
-      preload: true,
+      preload: false,
     });
     this.sfx.tree_nearmiss = new Howl({
       src: ['assets/audio/sfx_tree_nearmiss.wav'],
       volume: 0.88,
-      preload: true,
+      preload: false,
     });
     this.sfx.boost_start = new Howl({
       src: ['assets/audio/sfx_boost_start.wav'],
       volume: 0.84,
-      preload: true,
+      preload: false,
     });
     this.sfx.smash = new Howl({
       src: ['assets/audio/sfx_smash.wav'],
       volume: 0.86,
-      preload: true,
+      preload: false,
     });
     this.sfx.ice_scrape = new Howl({
       src: ['assets/audio/sfx_ice_scrape.wav'],
       volume: 0.64,
-      preload: true,
+      preload: false,
     });
-    this.sfx.crash = new Howl({ src: ['assets/audio/sfx_crash.wav'], volume: 0.78, preload: true });
-    this.sfx.carve = new Howl({ src: ['assets/audio/sfx_carve.wav'], volume: 0.28, preload: true });
-    this.sfx.click = new Howl({ src: ['assets/audio/sfx_click.wav'], volume: 0.45, preload: true });
+    this.sfx.crash = new Howl({ src: ['assets/audio/sfx_crash.wav'], volume: 0.78, preload: false });
+    this.sfx.carve = new Howl({ src: ['assets/audio/sfx_carve.wav'], volume: 0.28, preload: false });
+    this.sfx.click = new Howl({ src: ['assets/audio/sfx_click.wav'], volume: 0.45, preload: false });
     this.sfx.level_complete = new Howl({
       src: ['assets/audio/sfx_level_complete.wav'],
       volume: 0.85,
-      preload: true,
+      preload: false,
     });
-    this.sfx.jump = new Howl({ src: ['assets/audio/sfx_jump.wav'], volume: 0.78, preload: true });
-    this.sfx.land = new Howl({ src: ['assets/audio/sfx_land.wav'], volume: 0.72, preload: true });
-    this.sfx.combo = new Howl({ src: ['assets/audio/sfx_combo.wav'], volume: 0.74, preload: true });
+    this.sfx.jump = new Howl({ src: ['assets/audio/sfx_jump.wav'], volume: 0.78, preload: false });
+    this.sfx.land = new Howl({ src: ['assets/audio/sfx_land.wav'], volume: 0.72, preload: false });
+    this.sfx.combo = new Howl({ src: ['assets/audio/sfx_combo.wav'], volume: 0.74, preload: false });
     this.sfx.avalanche_roar = new Howl({
       src: ['assets/audio/sfx_avalanche_roar.wav'],
       volume: 0.92,
-      preload: true,
+      preload: false,
     });
     this.sfx.avalanche_engulf = new Howl({
       src: ['assets/audio/sfx_avalanche_engulf.wav'],
       volume: 0.95,
-      preload: true,
+      preload: false,
     });
     this.sfx.flip_complete = new Howl({
       src: ['assets/audio/sfx_flip_complete.wav'],
       volume: 0.84,
-      preload: true,
+      preload: false,
     });
     this.sfx.bail_wobble = new Howl({
       src: ['assets/audio/sfx_bail_wobble.wav'],
       volume: 0.80,
-      preload: true,
+      preload: false,
     });
     this.sfx.animal_warn = new Howl({
       src: ['assets/audio/sfx_animal_warn.wav'],
       volume: 0.78,
-      preload: true,
+      preload: false,
     });
     this.sfx.magnet_pickup = new Howl({
       src: ['assets/audio/sfx_magnet_pickup.wav'],
       volume: 0.84,
-      preload: true,
+      preload: false,
     });
     this.sfx.plough_pickup = new Howl({
       src: ['assets/audio/sfx_plough_pickup.wav'],
       volume: 0.88,
-      preload: true,
+      preload: false,
     });
+  }
+
+  public preloadAll(): void {
+    if (this.audioPreloaded) return;
+    this.audioPreloaded = true;
+    const ensureLoad = (h: Howl | null | undefined): void => {
+      if (h && h.state() === 'unloaded') {
+        h.load();
+      }
+    };
+    ensureLoad(this.bgm);
+    ensureLoad(this.snowLoop);
+    ensureLoad(this.blizzardLoop);
+    ensureLoad(this.avalancheRoarLoop);
+    for (const key of Object.keys(this.sfx) as SfxKey[]) {
+      ensureLoad(this.sfx[key]);
+    }
   }
 
   private initWindSynth(): void {
@@ -589,6 +607,7 @@ export class WinterAudio {
   public unlock(): void {
     if (this.unlocked) return;
     this.unlocked = true;
+    this.preloadAll();
     try {
       if (Howler.ctx && Howler.ctx.state === 'suspended' && !this.isEffectivelyMuted()) {
         void Howler.ctx.resume();
